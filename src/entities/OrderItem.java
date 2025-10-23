@@ -1,8 +1,7 @@
 package entities;
 
 public class OrderItem {
-	Product product = new Product();
-	
+	private Product product;
 	private Integer quantity;
 	private Double price = product.getPrice();
 	
@@ -10,9 +9,10 @@ public class OrderItem {
 		
 	}
 
-	public OrderItem(Integer quantity, Double price) {
+	public OrderItem(Integer quantity, Double productPrice, Product product) {
+	
 		this.quantity = quantity;
-		this.price = price;
+		this.price = productPrice;
 	}
 
 	public Integer getQuantity() {
@@ -30,6 +30,16 @@ public class OrderItem {
 	public void setPrice(Double price) {
 		this.price = price;
 	}
+	
+	
+	public Product getProduct() {
+		return product;
+	}
+
+	public void setProduct(Product product) {
+		this.product = product;
+	}
+
 	public Double subTotal() {
 		return price * quantity;
 	}
@@ -40,7 +50,7 @@ public class OrderItem {
 				+ String.format("%.2f, Quantity: ", price)
 				+ quantity
 				+ ", Subtotal: $"
-				+String.format("%.2f%n", subTotal()));
+				+String.format("%.2f", subTotal()));
 		return sb.toString();
 	}
 

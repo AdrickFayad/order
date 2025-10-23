@@ -19,7 +19,6 @@ public class Program {
 		Locale.setDefault(Locale.US);
 		Scanner sc = new Scanner(System.in);
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy"); 
-		OrderItem orderItem = new OrderItem();
 		
 		System.out.println("Enter cliente data:");
 		System.out.print("Name: ");
@@ -27,26 +26,29 @@ public class Program {
 		System.out.print("Email: ");
 		String email = sc.nextLine();
 		System.out.print("Birth Date (HH/MM/YYYY): ");
-		Date birthDate = sdf.parse(email);
+		Date birthDate = sdf.parse(sc.nextLine());
 		Client client = new Client(name, email, birthDate);
 		
-		System.out.println("Enter other data:");
+		System.out.println("Enter order data:");
 		System.out.print("Status: ");
 		String status = sc.nextLine();
-		Order order = new Order(OrderStatus.valueOf(status));
+		
+		Order order = new Order(OrderStatus.valueOf(status), client);
 		System.out.print("How many items to this order? ");
 		int n = sc.nextInt();
-		for (int i=0; i<n; i++) {
-			System.out.println(" Enter #" + (i+1) +" item data:");
+		for (int i=1; i<=n; i++) {
+			System.out.println(" Enter #" + i +" item data:");
 			System.out.print("Product name: ");
+			sc.nextLine();
 			String productName = sc.nextLine();
 			System.out.print("Product price: ");
 			Double productPrice = sc.nextDouble();
 			System.out.print("Quantity: ");
 			Integer quantity = sc.nextInt();
-			orderItem = new OrderItem(quantity, productPrice);
+			
 			Product product = new Product(productName, productPrice);
-						
+			OrderItem orderItem = new OrderItem(quantity, productPrice, product);
+			order.addItem(orderItem);			
 		}
 		
 		System.out.println("\nORDER SUMMARY: ");
@@ -54,8 +56,9 @@ public class Program {
 		System.out.println("Order status: " + order.getStatus());
 		System.out.println(client);
 		System.out.println("Order items:");
-		System.out.println(orderItem);
-		System.out.printf("Total Price: $%.2f%n", order.total());
+		for (OrderItem item : order.getItems()) {
+			System.out.println(item);
+		}		System.out.printf("Total Price: $%.2f%n", order.total());
 		
 				
 		sc.close();
