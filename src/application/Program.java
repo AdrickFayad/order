@@ -36,16 +36,19 @@ public class Program {
 		Order order = new Order(OrderStatus.valueOf(status), client);
 		System.out.print("How many items to this order? ");
 		int n = sc.nextInt();
+sc.nextLine();
+			
 		for (int i=1; i<=n; i++) {
 			System.out.println(" Enter #" + i +" item data:");
 			System.out.print("Product name: ");
-			sc.nextLine();
-			String productName = sc.nextLine();
+String productName = sc.nextLine();
 			System.out.print("Product price: ");
-			Double productPrice = sc.nextDouble();
-			System.out.print("Quantity: ");
+Double productPrice = sc.nextDouble();
+				sc.nextLine();
+sc.nextLine();
+				System.out.print("Quantity: ");
 			Integer quantity = sc.nextInt();
-			
+				sc.nextLine();			
 			Product product = new Product(productName, productPrice);
 			OrderItem orderItem = new OrderItem(quantity, productPrice, product);
 			order.addItem(orderItem);			
